@@ -1,0 +1,10 @@
+zone,paragraph,claim,prefix,map1500,mr1500,map2500,mr2500
+Start,4,Multi-document QA tests a change in evidence position,1,1,1,1,1
+Start,5,Performance is stronger at both ends than in the middle,1,1,1,1,1
+Start,15,The QA sample contains 2655 queries,0,1,1,0,0
+Middle,24,QA uses 10 / 20 / 30 documents,0,0,0,0,0
+Middle,28,Synthetic retrieval uses random UUIDs as keys and values,0,0,0,0,0
+Middle,33,A Claude-1.3 variant is nearly perfect on key-value retrieval,0,1,0,1,0
+End,40,Query-aware context helps retrieval much more than QA,1,1,1,1,1
+End,42,Both base and instruction-tuned MPT show a U-shaped curve,0,0,0,0,0
+End,48,Reader accuracy saturates before retriever recall,0,1,0,1,0

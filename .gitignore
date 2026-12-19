@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+.vscode/
+notes/
+archive/
+NLP_Project_III_Metehan/
+results/run_*/

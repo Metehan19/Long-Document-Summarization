@@ -1,0 +1,48 @@
+{
+  "note": "Notebook live repeat, seed 42. The first request includes cold start. Separate from the warm main run.",
+  "350": {
+    "maps": [
+      "Language models power user-facing technologies like conversational interfaces, search, and summarization through prompting, where task specs and data are formatted as textual inputs. These inputs can span thousands of tokens, especially when processing long documents—such as legal or scientific texts—or when augmented with external data like search results or database queries. This scalability enables complex downstream tasks, though performance may vary with input length and context complexity.",
+      "We evaluate how long-context language models use input information via controlled experiments with MPT-30B-Instruct, LongChat-13B (16K), GPT-3.5-Turbo, and Claude-1.3. We vary context size (up to 100K tokens) and the position of relevant information. Results show performance remains stable when information is moved within the context, indicating robustness. However, performance drops when information is beyond 16K tokens, suggesting limitations in accessing distant context. This implies that while models can use long contexts, effectiveness diminishes at extreme lengths.",
+      "We experiment with multi-document question answering, controlling input context length and relevant document position (beginning, middle, end). Results show a U-shaped performance curve: models perform best when relevant info is at the start or end (primacy/recency bias), degrading significantly when in the middle. When placed centrally, GPT-3.5-Turbo’s performance drops to 56.1%, below closed-book results. Notably, models often match performance with extended contexts, indicating extended-context models do not necessarily better utilize their input.",
+      "We evaluate language models on a synthetic key-value retrieval task using JSON-formatted key-value pairs, testing retrieval of values from input contexts of varying lengths and positions. While some models retrieve perfectly, others show a U-shaped curve, especially when relevant info is mid-context. Encoder-decoder models perform robustly within training-length sequences but fail beyond them. Query-aware contextualization achieves near-perfect retrieval but has minimal impact on multi-document QA.",
+      "Even base language models show a U-shaped performance curve with input context position. In open-domain QA, performance saturates before retriever recall, with only ∼1.5% (GPT-3.5-Turbo) and ∼1% (Claude-1.3) gain using 50 vs. 20 documents. Performance is minimally affected by relevant information position, a key benchmark. We release code and data to evaluate long-context usage, emphasizing that robustness requires minimal performance variance across input positions."
+    ],
+    "final": "**Research Question:** How do long-context language models utilize input information across varying context lengths and positions?  \n**Tasks:** We evaluate multi-document QA and key-value retrieval with context lengths up to 100K tokens and relevant information at beginning, middle, or end.  \n**Key Findings:** Performance remains stable when information is moved within context, but drops sharply when beyond 16K tokens or centrally located—showing a U-shaped curve, especially in middle positions (e.g., GPT-3.5-Turbo drops to 56.1%). Encoder-decoder models fail beyond training-length contexts; query-aware contextualization improves retrieval but has limited impact on QA.  \n**Limitations:** Performance gains from extended contexts are minimal (e.g., <2% improvement), and models show poor mid-context utilization, indicating limited effective long-context access despite scalability.",
+    "scores": {
+      "ROUGE-1": 33.94,
+      "ROUGE-2": 7.27,
+      "ROUGE-L": 18.77
+    },
+    "seconds": 57.09
+  },
+  "600": {
+    "maps": [
+      "The study empirically investigates how extended-context language models use input contexts by conducting controlled experiments with open (MPT-30B-Instruct, LongChat-13B-16K) and closed (GPT-3.5-Turbo, Claude-1.3) models. It varies input context size and the position of relevant information, testing performance. Results show that if models robustly access context, performance should remain stable regardless of information position. The experiments focus on contexts up to 16K tokens, with performance assessed across different positions and sizes, revealing whether long-context models effectively utilize information irrespective of placement.",
+      "We experiment with multi-document QA, controlling input context length and relevant document position. Results show a U-shaped performance curve: models perform best when relevant info is at the beginning or end, degrading when in the middle—e.g., GPT-3.5-Turbo’s middle performance drops to 56.1% (closed-book baseline). Extended-context models often match baseline performance, indicating poor context utilization. A synthetic key-value retrieval task replicates this U-shape, with some models retrieving perfectly but others failing to access middle tokens. Architecture, contextualization, and fine-tuning show limited impact.",
+      "Encoder-decoder models show a U-shaped performance curve when relevant information is moved in inputs longer than training sequences. Query-aware contextualization improves synthetic key-value performance but not multi-document QA trends. Base models also exhibit this U-shape. In open-domain QA, performance saturates before retriever recall, with only ∼1.5% (GPT-3.5-Turbo) and ∼1% (Claude-1.3) gain from using 50 vs. 20 documents. Performance is minimally affected by information position, a key metric for evaluating long-context models. We release code and data."
+    ],
+    "final": "This study investigates how extended-context models utilize input context by varying context size and relevant information position in multi-document QA and synthetic key-value tasks. The research question: do models robustly access context regardless of position? Results show a U-shaped performance curve: models perform best when relevant info is at the beginning or end, degrading when in the middle (e.g., GPT-3.5-Turbo drops to 56.1% performance). Extended-context models often match baseline performance, indicating poor context utilization. Encoder-decoder models and base models exhibit this U-shape; query-aware contextualization improves key-value retrieval but not multi-document QA trends. Performance saturates early in open-domain QA, with minimal gains from longer contexts. Limitations include narrow task scope and limited impact of architecture or fine-tuning.",
+    "scores": {
+      "ROUGE-1": 39.72,
+      "ROUGE-2": 9.29,
+      "ROUGE-L": 22.7
+    },
+    "seconds": 7.024
+  },
+  "shuffle": {
+    "order": [
+      4,
+      2,
+      3,
+      5,
+      1
+    ],
+    "scores": {
+      "ROUGE-1": 30.11,
+      "ROUGE-2": 6.5,
+      "ROUGE-L": 17.92
+    },
+    "final": "**Research Question:** How do language models access information in long input contexts across different positions?  \n**Tasks:** We evaluate multi-document QA with 2655 queries, varying input length (10–30 documents) and document position, measuring accuracy.  \n**Key Findings:** Models show a U-shaped performance curve—best when relevant info is at start or end, degrading by >20% in middle positions (e.g., GPT-3.5-Turbo drops to 56.1% in central positions). Encoder-decoder models (e.g., Flan-UL2) show better robustness, with only 1.9% performance gap across positions. Query-aware contextualization improves retrieval but not multi-document QA. Performance saturates at k=20, with minimal gains beyond.  \n**Limitations:** Results reflect recency bias; extended-context models fail to access mid-context, suggesting limited long-range reasoning despite theoretical capacity."
+  }
+}
